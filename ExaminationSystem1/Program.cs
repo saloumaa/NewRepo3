@@ -34,36 +34,33 @@
                         question = new TrueFalse(correctAnswer, header, body, marks, Difficulty);
                         break;
                     case 2:
-                        header = "(Choose One question)";
-                        Console.Write("How many choices do you want to add? ");
-                        int numberOfChoices = Convert.ToInt32(Console.ReadLine());
+                        header = "Choose One Question";
+                        Console.Write("How many options? ");
+                        int optionCount = Convert.ToInt32(Console.ReadLine());
                         List<string> options = new List<string>();
-                        for (int j = 0; j < numberOfChoices; j++)
+                        for (int j = 0; j < optionCount; j++)
                         {
                             Console.Write($"Choice {j + 1}: ");
                             options.Add(Console.ReadLine());
                         }
-                        Console.Write("Correct answer number: ");
+                        Console.Write("Correct option number: ");
                         int correctOptionIndex = Convert.ToInt32(Console.ReadLine()) - 1;
                         question = new ChooseOne(options, correctOptionIndex, header, body, marks, Difficulty);
                         break;
-                   
+
                     case 3:
-                        header = "(Multiple Choice question)";
-                        Console.Write("How many choices do you want to add? ");
-                        int numberOfChoicesMulti = Convert.ToInt32(Console.ReadLine());
+                        header = "Multiple Choice Question";
+                        Console.Write("How many options? ");
+                        int multiOptionCount = Convert.ToInt32(Console.ReadLine());
                         List<string> multiOptions = new List<string>();
-                        for (int x = 0; x < numberOfChoicesMulti; x++)
+                        for (int j = 0; j < multiOptionCount; j++)
                         {
-                            Console.Write($"Choice {x + 1}: ");
+                            Console.Write($"Choice {j + 1}: ");
                             multiOptions.Add(Console.ReadLine());
                         }
-                        Console.WriteLine("Correct answer numbers (space separated):");
+                        Console.Write("Correct option numbers (space separated): ");
                         string[] correctIndices = Console.ReadLine().Split(' ');
-                        List<int> correctAnswers = correctIndices
-                                                    .Select(int.Parse)
-                                                    .Select(x => x - 1)
-                                                    .ToList();
+                        List<int> correctAnswers = correctIndices.Select(int.Parse).Select(x => x - 1).ToList();
                         question = new MultipleChoice(multiOptions, correctAnswers, header, body, marks, Difficulty);
                         break;
                 }
